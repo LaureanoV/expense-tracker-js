@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestor de Gastos</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            padding: 20px;
+        }
+        .container {
+            max-width: 400px;
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            margin: auto;
+        }
+        h1 {
+            text-align: center;
+        }
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #0077b5;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+        li {
+            display: flex;
+            justify-content: space-between;
+            padding: 5px 0;
+        }
+        .total {
+            font-weight: bold;
+            margin-top: 10px;
+            text-align: right;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Gestor de Gastos</h1>
+
+    <input type="text" id="expenseName" placeholder="Nombre del gasto">
+    <input type="number" id="expenseAmount" placeholder="Monto">
+    <button onclick="addExpense()">Agregar gasto</button>
+
+    <ul id="expenseList"></ul>
+
+    <p class="total">Total: $<span id="totalAmount">0</span></p>
+</div>
+
+<script>
+    let expenses = [];
+    let total = 0;
+
+    function addExpense() {
+        const nameInput = document.getElementById("expenseName");
+        const amountInput = document.getElementById("expenseAmount");
+
+        const name = nameInput.value;
+        const amount = Number(amountInput.value);
+
+        if (name === "" || amount <= 0) {
+            alert("Completa correctamente los datos");
+            return;
+        }
+
+        const expense = { name, amount };
+        expenses.push(expense);
+        total += amount;
+
+        renderExpenses();
+
+        nameInput.value = "";
+        amountInput.value = "";
+    }
+
+    function deleteExpense(index) {
+        total -= expenses[index].amount;
+        expenses.splice(index, 1);
+        renderExpenses();
+    }
+
+    function renderExpenses() {
+        const list = document.getElementById("expenseList");
+        list.innerHTML = "";
+
+        expenses.forEach((expense, index) => {
+            const li = document.createElement("li");
+            li.innerHTML = `
+                ${expense.name} - $${expense.amount}
+                <button onclick="deleteExpense(${index})">✖</button>
+            `;
+            list.appendChild(li);
+        });
+
+        document.getElementById("totalAmount").textContent = total;
+    }
+</script>
+
+</body>
+</html>
